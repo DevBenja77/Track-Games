@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track Games</title>
+<style>
+:root{--bg:#121417;--card:#1b1e23;--green:#00ff41;--purple:#5e17eb;--text:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:10;height:78px;display:flex;align-items:center;gap:24px;padding:12px 3%;background:#17191d;border-bottom:1px solid #262a31}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900}.logo span{color:var(--green)}
+.logo svg{width:54px;height:54px}.search{margin:auto;max-width:420px;flex:1}.search input{width:100%;height:46px;border:1px solid var(--green);border-radius:12px;padding:0 16px;background:#101214;color:white;outline:none}
+nav{display:flex;gap:6px}nav button{border:0;border-radius:20px;padding:9px 12px;background:transparent;color:#bbb;font-weight:bold;cursor:pointer}nav button.active,nav button:hover{background:#15351f;color:var(--green)}
+main{max-width:1200px;margin:auto;padding:24px}.hero{min-height:280px;border-radius:24px;padding:38px;background:linear-gradient(110deg,#17331f,#171921 55%,#361b61);display:flex;align-items:center;border:1px solid #30343b;box-shadow:0 10px 40px #0005}.hero h1{font-size:46px;margin:10px 0}.hero h1 span{color:var(--green)}.hero p{color:#cbd0d7}.tagline{color:var(--green);font-weight:bold}.hero button{border:0;border-radius:12px;padding:15px 22px;background:var(--green);font-weight:900;color:#08130b;cursor:pointer}
+section h2{margin:28px 0 16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{overflow:hidden;border-radius:18px;background:var(--card);border:1px solid #292d33;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-5px);border-color:var(--green);box-shadow:0 0 18px #5e17eb66}.cover{height:160px;display:grid;place-items:center;font-size:50px;background:linear-gradient(135deg,#242933,#4b1d78)}.card:nth-child(2n) .cover{background:linear-gradient(135deg,#174e2a,#22272e)}.card:nth-child(3n) .cover{background:linear-gradient(135deg,#4d2378,#1b3d2a)}.info{padding:14px}.info h3{margin:0 0 10px}.category{display:inline-block;padding:5px 9px;border-radius:20px;background:#5e17eb33;color:#c8afff;font-size:12px;font-weight:bold}
+.modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:#050609dd}.modal.open{display:grid}.player{width:min(1000px,100%);background:#181b20;border-radius:18px;overflow:hidden;border:1px solid #3a3f47}.playerbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}.playerbar button{border:1px solid #444;background:#25282e;color:white;border-radius:8px;padding:9px 12px;margin-left:6px;cursor:pointer}.playerbar button:hover{border-color:var(--green)}.frame{width:100%;aspect-ratio:16/9;background:#090a0c}.frame iframe{width:100%;height:100%;border:0}
+@media(max-width:900px){header{height:auto;flex-wrap:wrap}.search{order:3;max-width:none;flex-basis:100%}.grid{grid-template-columns:repeat(2,1fr)}nav{margin-left:auto}.hero h1{font-size:36px}}@media(max-width:520px){header{padding:10px}.logo{font-size:18px}.logo svg{width:44px;height:44px}nav{width:100%;overflow:auto}.grid{grid-template-columns:1fr}.hero{padding:24px;min-height:300px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="logo">
+<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#5e17eb"/><path d="M11 42c0-12 11-19 24-19h30c14 0 24 9 24 21v17c0 12-10 20-21 20-10 0-17-5-21-13H43c-4 8-11 13-21 13C11 81 3 73 3 62V53c0-5 3-8 8-11z" fill="#00ff41"/><circle cx="28" cy="56" r="15" fill="#00b943"/><path d="M26 46h4v8h8v4h-8v8h-4v-8h-8v-4h8z" fill="#08090b"/><ellipse cx="68" cy="57" rx="18" ry="16" fill="#08090b"/><path d="M59 47a5 5 0 0 1 8 6l-8 10a5 5 0 0 1-8-6zM74 52a5 5 0 0 1 8 6l-8 10a5 5 0 0 1-8-6z" fill="#8cff00"/><rect x="78" y="11" width="17" height="10" fill="#00ff41"/><text x="86.5" y="19" text-anchor="middle" font-size="6" fill="#050505">NET</text></svg>
+TRACK <span>GAMES</span></div>
+<div class="search"><input id="search" type="search" placeholder="Buscar jogos..."></div>
+<nav><button class="active" data-filter="Todos">Todos</button><button data-filter="Ação">Ação</button><button data-filter="Aventura">Aventura</button><button data-filter="Clássicos">Clássicos</button><button data-filter="Scratch">Scratch</button></nav>
+</header>
+<main>
+<section class="hero"><div><div class="tagline">● JOGO DA SEMANA</div><h1>Sua próxima pausa<br><span>lendária.</span></h1><p>Bem-vindo ao Track Games! Escolha um jogo e divirta-se agora.</p><button id="featured">JOGAR AGORA</button></div></section>
+<section><h2>Escolha seu próximo jogo 🎮</h2><div class="grid" id="grid">
+<!-- ADICIONAR NOVO JOGO AQUI: duplique este card e altere título, emoji, categoria e data-url -->
+<article class="card" data-title="2048" data-category="Clássicos" data-url="https://play2048.co/"><div class="cover">🔢</div><div class="info"><h3>2048</h3><span class="category">Clássicos</span></div></article>
+<article class="card" data-title="HexGL" data-category="Ação" data-url="https://hexgl.bkcore.com/play/"><div class="cover">🏎️</div><div class="info"><h3>HexGL</h3><span class="category">Ação</span></div></article>
+<article class="card" data-title="Cut the Rope" data-category="Aventura" data-url="https://www.crazygames.com/game/cut-the-rope"><div class="cover">🍬</div><div class="info"><h3>Cut the Rope</h3><span class="category">Aventura</span></div></article>
+<article class="card" data-title="Pac-Man" data-category="Clássicos" data-url="https://www.google.com/logos/2010/pacman10-i.html"><div class="cover">👾</div><div class="info"><h3>Pac-Man</h3><span class="category">Clássicos</span></div></article>
+<article class="card" data-title="Drift Hunters" data-category="Ação" data-url="https://www.crazygames.com/game/drift-hunters"><div class="cover">🏁</div><div class="info"><h3>Drift Hunters</h3><span class="category">Ação</span></div></article>
+<article class="card" data-title="Minecraft Classic" data-category="Aventura" data-url="https://classic.minecraft.net/"><div class="cover">⛏️</div><div class="info"><h3>Minecraft Classic</h3><span class="category">Aventura</span></div></article>
+<article class="card" data-title="Geometry Dash" data-category="Ação" data-url="https://www.crazygames.com/game/geometry-dash"><div class="cover">🎵</div><div class="info"><h3>Geometry Dash</h3><span class="category">Ação</span></div></article>
+<article class="card" data-title="Scratch" data-category="Scratch" data-url="https://scratch.mit.edu/projects/editor/"><div class="cover">✨</div><div class="info"><h3>Scratch</h3><span class="category">Scratch</span></div></article>
+</div></section>
+</main>
+<div class="modal" id="modal"><div class="player"><div class="playerbar"><strong id="playerTitle">Jogo</strong><div><button id="share">Compartilhar</button><button id="fullscreen">Tela cheia</button><button id="close">Voltar</button></div></div><div class="frame" id="frame"><iframe id="gameFrame" allowfullscreen allow="autoplay; fullscreen; gamepad"></iframe></div></div></div>
+<script>
+const cards=[...document.querySelectorAll('.card')],modal=document.getElementById('modal'),frame=document.getElementById('gameFrame'),title=document.getElementById('playerTitle'),search=document.getElementById('search');let filter='Todos';
+function apply(){const q=search.value.toLowerCase();cards.forEach(c=>c.hidden=!(c.dataset.title.toLowerCase().includes(q)&&(filter==='Todos'||c.dataset.category===filter)))}
+search.oninput=apply;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelector('nav button.active').classList.remove('active');b.classList.add('active');filter=b.dataset.filter;apply()});
+function openGame(c){title.textContent=c.dataset.title;frame.src=c.dataset.url;modal.classList.add('open');document.body.style.overflow='hidden'}
+function closeGame(){modal.classList.remove('open');frame.src='about:blank';document.body.style.overflow=''}
+cards.forEach(c=>c.onclick=()=>openGame(c));document.getElementById('featured').onclick=()=>openGame(cards[0]);document.getElementById('close').onclick=closeGame;modal.onclick=e=>{if(e.target===modal)closeGame()};document.onkeydown=e=>{if(e.key==='Escape')closeGame()};
+document.getElementById('fullscreen').onclick=()=>{const f=document.getElementById('frame');f.requestFullscreen?.()};document.getElementById('share').onclick=async()=>{try{await navigator.share({title:'Track Games',text:title.text, url:location.href})}catch(e){if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert('Link copiado!')}}};
+</script>
+</body>
+</html>
